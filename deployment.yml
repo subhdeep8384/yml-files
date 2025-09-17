@@ -2,8 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nginx-deployment
+  namespace: app
 spec:
-  replicas: 6  # will spread across available nodes
+  replicas: 1  # will spread across available nodes
   selector:
     matchLabels:
       app: nginx
@@ -17,7 +18,12 @@ spec:
           image: subhdeeppal8384/my-app:latest
           ports:
             - containerPort: 3000
+        - name : nginx2
+          image: nginx:latest
+          ports:
+            - containerPort: 80
 ---
+# service for my-app-container
 apiVersion: v1
 kind: Service
 metadata:
@@ -31,3 +37,18 @@ spec:
       targetPort: 3000
       nodePort: 30001
   type: NodePort   # exposes nginx on each node's IP
+---
+# service for real nginx server
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-container-service
+spec:
+  selector:
+    app: nginx
+  ports:
+    - protocol: TCP
+      port: 80          # service port
+      targetPort: 80    # container port of nginx container
+      nodePort: 30002
+  type: NodePort

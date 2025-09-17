@@ -1,0 +1,8 @@
+apiVersion : v1
+kind : ConfigMap 
+metadata : 
+  name : test-config-map 
+data : 
+  database_url : "subhdeeppaldatabase.mysql.database.azure.com:3306/subhdeeppaldatabase?ssl=true&sslmode=require"
+  cache_size : "100"
+  payment_gateway : "60dsgdrgdsgrg"
